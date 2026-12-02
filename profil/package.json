@@ -1,0 +1,27 @@
+{
+  "name": "mantell-profil",
+  "private": true,
+  "type": "module",
+  "description": "Mantells grafiska profil: logotyper, mallar, typsnitt och färger",
+  "scripts": {
+    "bygg": "node scripts/bygg.mjs",
+    "paket": "node scripts/bygg.mjs && node scripts/paket.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "docx": "9.15.4",
+    "exceljs": "4.4.0",
+    "fontkit": "2.0.4",
+    "jszip": "3.10.2",
+    "pdfkit": "0.20.2",
+    "pptxgenjs": "4.0.1",
+    "sharp": "0.35.5",
+    "svg-to-pdfkit": "0.1.8"
+  },
+  "overrides": {
+    "image-size": "2.1.0",
+    "uuid": "14.0.3"
+  }
+}

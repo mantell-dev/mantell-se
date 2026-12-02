@@ -171,6 +171,7 @@ const [firstContact] = team;
 
 <style>
   .hero {
+    --heading: var(--band-text);
     position: relative;
     overflow: hidden;
     background: var(--band-bg);
@@ -218,7 +219,7 @@ const [firstContact] = team;
   }
 
   .hero :focus-visible {
-    outline-color: var(--signal);
+    outline-color: var(--band-focus);
   }
 
   .lane {
@@ -232,7 +233,7 @@ const [firstContact] = team;
 
   .lane path {
     fill: none;
-    stroke: var(--signal);
+    stroke: var(--highlight);
     stroke-width: 7;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -313,7 +314,7 @@ const [firstContact] = team;
     bottom: 1.25rem;
     width: 3px;
     margin-left: -1.5px;
-    background: var(--signal);
+    background: var(--highlight);
     transform-origin: top;
   }
 
@@ -338,9 +339,8 @@ const [firstContact] = team;
     height: 2.5rem;
     border-radius: 50%;
     background: var(--surface);
-    border: 3px solid var(--signal);
+    border: 3px solid var(--highlight);
     font-weight: 700;
-    font-stretch: 112%;
   }
 
   @supports (animation-timeline: view()) {
@@ -376,14 +376,13 @@ const [firstContact] = team;
     margin: 0;
     font-size: var(--step-1);
     line-height: 1.45;
-    font-stretch: 104%;
   }
 
   .quotes blockquote p::before {
     content: "”";
     display: block;
     height: 0.75em;
-    color: var(--signal);
+    color: var(--highlight);
     font-size: 3em;
     line-height: 1;
     font-weight: 700;
@@ -415,7 +414,6 @@ const [firstContact] = team;
 
   .value-list dt {
     font-weight: 650;
-    font-stretch: 118%;
     font-size: var(--step-2);
     line-height: 1.2;
   }
@@ -427,6 +425,7 @@ const [firstContact] = team;
   }
 
   .network {
+    --heading: var(--band-text);
     background: var(--band-bg);
     color: var(--band-text);
   }
@@ -447,7 +446,7 @@ const [firstContact] = team;
     align-content: start;
     gap: var(--space-xs);
     padding-left: var(--space-m);
-    border-left: 3px solid var(--signal);
+    border-left: 3px solid var(--highlight);
   }
 
   .people {
@@ -472,7 +471,6 @@ const [firstContact] = team;
     background: var(--band-bg);
     color: var(--band-text);
     font-weight: 650;
-    font-stretch: 118%;
   }
 
   .role {

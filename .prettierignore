@@ -3,3 +3,8 @@ dist/
 node_modules/
 package-lock.json
 public/_headers
+public/favicon.svg
+profil/logotyp/
+profil/webb/
+profil/farger/
+profil/kalla/

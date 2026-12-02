@@ -15,6 +15,16 @@ updates:
       fonts:
         patterns: ["@fontsource*"]
 
+  - package-ecosystem: npm
+    directory: /profil
+    schedule:
+      interval: monthly
+      timezone: Europe/Stockholm
+    open-pull-requests-limit: 2
+    groups:
+      profil:
+        patterns: ["*"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
