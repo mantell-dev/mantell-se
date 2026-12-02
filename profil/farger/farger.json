@@ -1,0 +1,98 @@
+[
+  {
+    "namn": "Petrol",
+    "hex": "#264854",
+    "roll": "Huvudfärg: logotyp, rubriker och ytor",
+    "rgb": [
+      38,
+      72,
+      84
+    ],
+    "cmyk": [
+      55,
+      14,
+      0,
+      67
+    ]
+  },
+  {
+    "namn": "Havsblå",
+    "hex": "#4d90a8",
+    "roll": "Linjer, detaljer och länkar på mörk bakgrund",
+    "rgb": [
+      77,
+      144,
+      168
+    ],
+    "cmyk": [
+      54,
+      14,
+      0,
+      34
+    ]
+  },
+  {
+    "namn": "Dis",
+    "hex": "#ebf4f7",
+    "roll": "Ljusa ytor och text på petrol",
+    "rgb": [
+      235,
+      244,
+      247
+    ],
+    "cmyk": [
+      5,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "namn": "Ljus",
+    "hex": "#f2f6f8",
+    "roll": "Bakgrund",
+    "rgb": [
+      242,
+      246,
+      248
+    ],
+    "cmyk": [
+      2,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "namn": "Djup",
+    "hex": "#0e1f25",
+    "roll": "Mörk bakgrund",
+    "rgb": [
+      14,
+      31,
+      37
+    ],
+    "cmyk": [
+      62,
+      16,
+      0,
+      85
+    ]
+  },
+  {
+    "namn": "Orange",
+    "hex": "#cc6600",
+    "roll": "Accent: markeringar, linjer och knappar",
+    "rgb": [
+      204,
+      102,
+      0
+    ],
+    "cmyk": [
+      0,
+      50,
+      100,
+      20
+    ]
+  }
+]

@@ -5,6 +5,9 @@ dist/
 # dependencies
 node_modules/
 
+# brand package for SharePoint, built with npm run paket
+profil/paket/
+
 # logs
 npm-debug.log*
 

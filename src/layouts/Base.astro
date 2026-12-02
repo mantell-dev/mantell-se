@@ -40,9 +40,10 @@ const canonical = new URL(localePath(locale, path), site);
     ))}
     <link rel="alternate" hreflang="x-default" href={new URL(localePath("sv", path), site)} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f7f8" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f6f8" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1f25" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mantell" />
@@ -50,6 +51,11 @@ const canonical = new URL(localePath(locale, path), site);
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={localeMeta[locale].ogLocale} />
+    <meta property="og:image" content={new URL("/og-bild.png", site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mantell" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline src="/scripts/site.js" defer></script>
   </head>
   <body>

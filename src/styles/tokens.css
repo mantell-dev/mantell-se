@@ -2,34 +2,38 @@
   color-scheme: light dark;
 
   /* Brand */
-  --harbour-900: #0b1c22;
-  --harbour-800: #12303a;
-  --harbour-700: #1b3d49;
-  --harbour-600: #264854;
-  --harbour-300: #8fc3d4;
-  --signal: #f2b705;
+  --petrol: #264854;
+  --sea: #4d90a8;
+  --mist: #ebf4f7;
+  --light: #f2f6f8;
+  --deep: #0e1f25;
+  --orange: #cc6600;
+  --ink: #0b1c22;
 
   /* Semantic colours (light, dark) */
-  --bg: light-dark(#f4f7f8, #0e1f25);
+  --bg: light-dark(var(--light), var(--deep));
   --surface: light-dark(#ffffff, #142a32);
   --text: light-dark(#13303a, #e3ecef);
   --text-muted: light-dark(#476570, #9db4bb);
-  --accent: light-dark(var(--harbour-600), var(--harbour-300));
+  --heading: light-dark(var(--petrol), #e3ecef);
+  --accent: light-dark(var(--petrol), var(--sea));
+  --highlight: var(--orange);
   --line: light-dark(#d3dee2, #24414b);
-  --focus: light-dark(#0f6d8c, var(--signal));
+  --focus: var(--orange);
 
-  --band-bg: light-dark(var(--harbour-700), var(--harbour-800));
-  --band-text: #eef4f6;
-  --band-muted: #b5cbd2;
+  --band-bg: var(--petrol);
+  --band-text: var(--mist);
+  --band-muted: #bcd2da;
+  --band-focus: var(--mist);
 
   /* Type */
-  --font: "Archivo Variable", "Archivo", system-ui, sans-serif;
-  --step--1: 0.875rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.25rem;
+  --font: "Source Sans 3 Variable", "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+  --step--1: 0.9375rem;
+  --step-0: 1.125rem;
+  --step-1: 1.3125rem;
   --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  --step-3: clamp(2rem, 1.4rem + 2.4vw, 3rem);
-  --step-4: clamp(2.5rem, 1.4rem + 5vw, 5.25rem);
+  --step-3: clamp(2.125rem, 1.5rem + 2.4vw, 3.125rem);
+  --step-4: clamp(2.625rem, 1.5rem + 5vw, 5.5rem);
 
   /* Space */
   --space-xs: 0.5rem;
