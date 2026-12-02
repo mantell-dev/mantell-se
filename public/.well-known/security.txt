@@ -1,0 +1,5 @@
+Contact: https://github.com/mantell-dev/mantell-se/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: sv, en
+Canonical: https://mantell.se/.well-known/security.txt
+Policy: https://github.com/mantell-dev/mantell-se/blob/main/SECURITY.md

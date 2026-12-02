@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import { t } from "../i18n/utils";
+
+const sv = t("sv");
+const en = t("en");
+---
+
+<Base locale="sv" path="/404" title={`${sv.notFound.title} – Mantell`} noindex>
+  <section class="section">
+    <div class="wrap not-found">
+      <h1>{sv.notFound.title}</h1>
+      <p class="lead">{sv.notFound.body}</p>
+      <p>
+        <a class="button" href="/">
+          {sv.notFound.home}
+        </a>
+      </p>
+      <p lang="en">
+        {en.notFound.title}. <a href="/en/">{en.notFound.home}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+    min-height: 50vh;
+    align-content: center;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+  }
+</style>

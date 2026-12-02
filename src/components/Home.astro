@@ -1,0 +1,502 @@
+---
+import { team } from "../data/team";
+import type { Locale } from "../i18n/ui";
+import { t } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const [firstContact] = team;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-inner">
+    <h1 id="hero-title">{d.hero.title}</h1>
+    <div class="hero-body">
+      <p class="hero-lead">{d.hero.lead}</p>
+      <p class="hero-actions">
+        <a class="button" href="#nulagesanalys">
+          {d.hero.cta}
+        </a>
+        <a class="hero-call" href={firstContact?.phone.href}>
+          {d.hero.call}
+        </a>
+      </p>
+    </div>
+  </div>
+  <svg
+    class="lane"
+    viewBox="0 0 1200 320"
+    preserveAspectRatio="xMaxYMax meet"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M-1600 250 H1010 L1060 300 L1170 150" pathLength="1"></path>
+  </svg>
+</section>
+
+<section id="tjanster" class="section" aria-labelledby="tjanster-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="tjanster-title">{d.services.title}</h2>
+      <p class="lead">{d.services.intro}</p>
+    </div>
+    <ul role="list" class="services">
+      {d.services.items.map((s) => (
+        <li>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section id="nulagesanalys" class="section analysis" aria-labelledby="analys-title">
+  <div class="wrap analysis-grid">
+    <div class="section-head">
+      <h2 id="analys-title">{d.analysis.title}</h2>
+      <p class="lead">{d.analysis.intro}</p>
+      <p>
+        <a class="button" href="#kontakt">
+          {d.analysis.cta}
+        </a>
+      </p>
+    </div>
+    <ol role="list" class="steps">
+      {d.analysis.steps.map((step, i) => (
+        <li>
+          <span class="step-no" aria-hidden="true">
+            {i + 1}
+          </span>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section id="kunder" class="section" aria-labelledby="kunder-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="kunder-title">{d.references.title}</h2>
+      <p class="lead">{d.references.intro}</p>
+    </div>
+    <ul role="list" class="quotes">
+      {d.references.items.map((r) => (
+        <li>
+          <figure>
+            <blockquote>
+              <p>{r.quote}</p>
+            </blockquote>
+            <figcaption>{r.company}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section values" aria-labelledby="values-title">
+  <div class="wrap values-grid">
+    <div class="section-head">
+      <h2 id="values-title">{d.values.title}</h2>
+      <p class="lead">{d.values.intro}</p>
+    </div>
+    <dl class="value-list">
+      {d.values.items.map((v) => (
+        <div>
+          <dt>{v.title}</dt>
+          <dd>{v.body}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<section id="lagerverket" class="section network" aria-labelledby="network-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="network-title">{d.network.title}</h2>
+      <p class="lead">{d.network.intro}</p>
+    </div>
+    <ul role="list" class="network-points">
+      {d.network.items.map((n) => (
+        <li>
+          <h3>{n.title}</h3>
+          <p>{n.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section id="kontakt" class="section" aria-labelledby="kontakt-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="kontakt-title">{d.team.title}</h2>
+      <p class="lead">{d.team.intro}</p>
+    </div>
+    <ul role="list" class="people">
+      {team.map((p) => (
+        <li class="person">
+          <span class="avatar" aria-hidden="true">
+            {p.initials}
+          </span>
+          <div>
+            <h3>{p.name}</h3>
+            <p class="role">{p.role[locale]}</p>
+            <dl class="contact">
+              <dt class="visually-hidden">{d.team.email}</dt>
+              <dd>
+                <a href={`mailto:${p.email}`}>{p.email}</a>
+              </dd>
+              <dt class="visually-hidden">{d.team.phone}</dt>
+              <dd>
+                <a href={p.phone.href}>
+                  {locale === "sv" ? p.phone.display : p.phone.international}
+                </a>
+              </dd>
+            </dl>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--band-bg);
+    color: var(--band-text);
+    padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem) clamp(6rem, 4rem + 5vw, 8.5rem);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .hero h1 {
+    max-width: 14ch;
+    font-size: var(--step-4);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    animation: rise 0.9s var(--ease-out) both;
+  }
+
+  .hero-body {
+    display: grid;
+    gap: var(--space-l);
+    max-width: 40rem;
+    animation: rise 0.9s var(--ease-out) 0.15s both;
+  }
+
+  .hero-lead {
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: var(--band-muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  .hero-call {
+    color: var(--band-text);
+  }
+
+  .hero :focus-visible {
+    outline-color: var(--signal);
+  }
+
+  .lane {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 1200px);
+    height: auto;
+    overflow: visible;
+  }
+
+  .lane path {
+    fill: none;
+    stroke: var(--signal);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: draw 1.6s var(--ease-out) 0.35s both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-l);
+  }
+
+  .services li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-s);
+    padding-top: var(--space-m);
+    border-top: 3px solid var(--text);
+  }
+
+  .services p,
+  .steps p,
+  .network-points p {
+    color: var(--text-muted);
+    max-width: var(--measure);
+  }
+
+  .analysis {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .analysis .section-head {
+    margin-bottom: 0;
+    position: sticky;
+    top: 7rem;
+  }
+
+  .analysis .section-head p:last-child {
+    margin-top: var(--space-s);
+  }
+
+  .steps {
+    position: relative;
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .steps::before {
+    content: "";
+    position: absolute;
+    left: 1.25rem;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--signal);
+    transform-origin: top;
+  }
+
+  .steps li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: var(--space-m);
+    row-gap: 0.35rem;
+  }
+
+  .steps h3,
+  .steps p {
+    grid-column: 2;
+  }
+
+  .step-no {
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 3px solid var(--signal);
+    font-weight: 700;
+    font-stretch: 112%;
+  }
+
+  @supports (animation-timeline: view()) {
+    .steps::before {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
+
+    @keyframes grow {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+  }
+
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: var(--space-l) var(--space-xl);
+  }
+
+  .quotes figure {
+    margin: 0;
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .quotes blockquote {
+    margin: 0;
+    font-size: var(--step-1);
+    line-height: 1.45;
+    font-stretch: 104%;
+  }
+
+  .quotes blockquote p::before {
+    content: "”";
+    display: block;
+    height: 0.75em;
+    color: var(--signal);
+    font-size: 3em;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .quotes figcaption {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
+  .values {
+    padding-top: 0;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--line);
+  }
+
+  .value-list {
+    margin: 0;
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .value-list dt {
+    font-weight: 650;
+    font-stretch: 118%;
+    font-size: var(--step-2);
+    line-height: 1.2;
+  }
+
+  .value-list dd {
+    margin: 0.35rem 0 0;
+    color: var(--text-muted);
+    max-width: var(--measure);
+  }
+
+  .network {
+    background: var(--band-bg);
+    color: var(--band-text);
+  }
+
+  .network .lead,
+  .network-points p {
+    color: var(--band-muted);
+  }
+
+  .network-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-l);
+  }
+
+  .network-points li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xs);
+    padding-left: var(--space-m);
+    border-left: 3px solid var(--signal);
+  }
+
+  .people {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: var(--space-l);
+  }
+
+  .person {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-m);
+    align-items: start;
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--band-bg);
+    color: var(--band-text);
+    font-weight: 650;
+    font-stretch: 118%;
+  }
+
+  .role {
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  .contact {
+    margin: var(--space-s) 0 0;
+  }
+
+  .contact dd {
+    margin: 0;
+  }
+
+  @media (max-width: 52rem) {
+    .analysis-grid,
+    .values-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-l);
+    }
+
+    .analysis .section-head {
+      position: static;
+    }
+  }
+</style>
