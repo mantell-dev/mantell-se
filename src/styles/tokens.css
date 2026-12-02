@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light dark;
+
+  /* Brand */
+  --harbour-900: #0b1c22;
+  --harbour-800: #12303a;
+  --harbour-700: #1b3d49;
+  --harbour-600: #264854;
+  --harbour-300: #8fc3d4;
+  --signal: #f2b705;
+
+  /* Semantic colours (light, dark) */
+  --bg: light-dark(#f4f7f8, #0e1f25);
+  --surface: light-dark(#ffffff, #142a32);
+  --text: light-dark(#13303a, #e3ecef);
+  --text-muted: light-dark(#476570, #9db4bb);
+  --accent: light-dark(var(--harbour-600), var(--harbour-300));
+  --line: light-dark(#d3dee2, #24414b);
+  --focus: light-dark(#0f6d8c, var(--signal));
+
+  --band-bg: light-dark(var(--harbour-700), var(--harbour-800));
+  --band-text: #eef4f6;
+  --band-muted: #b5cbd2;
+
+  /* Type */
+  --font: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --step-3: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --step-4: clamp(2.5rem, 1.4rem + 5vw, 5.25rem);
+
+  /* Space */
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: clamp(3.5rem, 2rem + 6vw, 7rem);
+
+  --content: 72rem;
+  --measure: 62ch;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --radius: 6px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

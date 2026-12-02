@@ -1,0 +1,65 @@
+---
+import Logo from "./Logo.astro";
+import { company } from "../data/team";
+import type { Locale } from "../i18n/ui";
+import { t } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap inner">
+    <Logo />
+    <address>
+      {company.name}
+      <br />
+      {dict.footer.orgNo}
+      {company.orgNo}
+      <br />
+      {company.address}
+    </address>
+    <p class="rights">
+      © {year} {company.name}. {dict.footer.rights}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-l);
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: var(--space-l);
+  }
+
+  .inner :global(.logo) {
+    color: var(--text);
+    font-size: 1.25rem;
+  }
+
+  address {
+    font-style: normal;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 40rem) {
+    .inner {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: var(--space-m);
+    }
+  }
+</style>

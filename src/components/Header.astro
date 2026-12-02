@@ -1,0 +1,282 @@
+---
+import Logo from "./Logo.astro";
+import { localeMeta, type Locale } from "../i18n/ui";
+import { localePath, otherLocale, t } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const dict = t(locale);
+const alt = otherLocale(locale);
+const home = localePath(locale, "/");
+
+const links = [
+  { href: "#tjanster", label: dict.nav.services },
+  { href: "#nulagesanalys", label: dict.nav.analysis },
+  { href: "#kunder", label: dict.nav.references },
+  { href: "#lagerverket", label: dict.nav.network },
+  { href: "#kontakt", label: dict.nav.team },
+];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="home" href={home} aria-label="Mantell">
+      <Logo />
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-toggle
+    >
+      <span class="menu-icon" aria-hidden="true"></span>
+      {dict.a11y.menu}
+    </button>
+
+    <div class="menu" id="site-menu" data-open="false">
+      <nav aria-label={dict.a11y.mainNav}>
+        <ul role="list" class="links">
+          {links.map((link) => (
+            <li>
+              <a href={`${home}${link.href}`}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="tools">
+        <a
+          class="lang"
+          href={localePath(alt, path)}
+          hreflang={localeMeta[alt].htmlLang}
+          lang={localeMeta[alt].htmlLang}
+          aria-label={dict.a11y.switchLanguage}
+        >
+          {alt.toUpperCase()}
+        </a>
+
+        <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle class="sun-core" cx="12" cy="12" r="5"></circle>
+            <g class="sun-rays">
+              <path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"></path>
+            </g>
+          </svg>
+          <span class="visually-hidden">{dict.a11y.darkMode}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    min-height: 4.25rem;
+  }
+
+  .home {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
+  }
+
+  .links {
+    display: flex;
+    gap: var(--space-m);
+  }
+
+  .links a {
+    position: relative;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.3rem;
+    height: 2px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .links a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .lang,
+  .theme-toggle,
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+
+  .lang:hover,
+  .theme-toggle:hover,
+  .menu-toggle:hover {
+    border-color: var(--text-muted);
+  }
+
+  .theme-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    overflow: visible;
+  }
+
+  .sun-core {
+    fill: currentColor;
+    transition: r 0.4s var(--ease-out);
+  }
+
+  .sun-rays {
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transform-origin: 12px 12px;
+    transition:
+      transform 0.5s var(--ease-out),
+      opacity 0.3s ease;
+  }
+
+  .theme-toggle[aria-pressed="true"] .sun-core {
+    r: 8;
+  }
+
+  .theme-toggle[aria-pressed="true"] .sun-rays {
+    transform: rotate(45deg) scale(0.6);
+    opacity: 0;
+  }
+
+  .menu-toggle {
+    display: none;
+    grid-auto-flow: column;
+    gap: 0.5rem;
+    padding-inline: 0.85rem;
+  }
+
+  .menu-icon,
+  .menu-icon::before {
+    display: block;
+    width: 1rem;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .menu-icon {
+    position: relative;
+    transform: translateY(-3px);
+  }
+
+  .menu-icon::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon {
+    transform: translateY(0) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon::before {
+    transform: translateY(-6px) rotate(-90deg);
+  }
+
+  @media (max-width: 56rem) {
+    :global(.js) .menu-toggle {
+      display: inline-grid;
+    }
+
+    .bar {
+      flex-wrap: wrap;
+    }
+
+    .menu {
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-m);
+      padding-bottom: var(--space-m);
+    }
+
+    .links {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .links a {
+      display: block;
+      padding-block: 0.75rem;
+      font-size: var(--step-1);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .links a::after {
+      display: none;
+    }
+
+    :global(.js) .menu[data-open="false"] {
+      display: none;
+    }
+
+    :global(.js) .menu[data-open="true"] {
+      animation: menu-in 0.35s var(--ease-out);
+    }
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+</style>
