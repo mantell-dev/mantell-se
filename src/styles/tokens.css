@@ -13,13 +13,21 @@
   /* Semantic colours (light, dark) */
   --bg: light-dark(var(--light), var(--deep));
   --surface: light-dark(#ffffff, #142a32);
+  --tint: light-dark(var(--mist), #11252c);
   --text: light-dark(#13303a, #e3ecef);
   --text-muted: light-dark(#476570, #9db4bb);
   --heading: light-dark(var(--petrol), #e3ecef);
-  --accent: light-dark(var(--petrol), var(--sea));
+  --accent: light-dark(var(--petrol), color-mix(in srgb, var(--sea) 70%, var(--mist)));
   --highlight: var(--orange);
+  --highlight-text: light-dark(
+    color-mix(in srgb, var(--orange) 80%, var(--ink)),
+    color-mix(in srgb, var(--orange) 80%, #ffffff)
+  );
   --line: light-dark(#d3dee2, #24414b);
   --focus: var(--orange);
+  --button-bg: light-dark(var(--petrol), color-mix(in srgb, var(--petrol) 60%, var(--sea)));
+  --button-text: #ffffff;
+  --plate-bg: light-dark(var(--mist), color-mix(in srgb, var(--sea) 14%, var(--surface)));
 
   --band-bg: var(--petrol);
   --band-text: var(--mist);
@@ -54,6 +62,21 @@
   color-scheme: light;
 }
 
+/* light-dark() only takes colours, so images made for one theme switch with these. */
+:root {
+  --on-light: block;
+  --on-dark: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --on-light: none;
+    --on-dark: block;
+  }
+}
+
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --on-light: none;
+  --on-dark: block;
 }

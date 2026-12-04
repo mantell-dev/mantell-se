@@ -7,23 +7,49 @@ export const localeMeta: Record<Locale, { htmlLang: string; ogLocale: string; na
   en: { htmlLang: "en", ogLocale: "en_GB", name: "English" },
 };
 
-type Service = { title: string; body: string };
+type Service = { title: string; fit: string; points: string[] };
 type Step = { title: string; body: string };
 type Value = { title: string; body: string };
-type Reference = { company: string; quote: string };
+type Reference = { company: string; focus: string; did: string };
 
 export type Dictionary = {
   meta: { title: string; description: string };
   a11y: { skip: string; menu: string; darkMode: string; switchLanguage: string; mainNav: string };
-  nav: { services: string; analysis: string; references: string; network: string; team: string };
-  hero: { title: string; lead: string; cta: string; call: string };
-  services: { title: string; intro: string; items: Service[] };
-  analysis: { title: string; intro: string; steps: Step[]; cta: string };
+  nav: {
+    services: string;
+    analysis: string;
+    references: string;
+    network: string;
+    contact: string;
+  };
+  hero: { title: string; lead: string };
+  services: {
+    title: string;
+    intro: string;
+    scaleStart: string;
+    scaleEnd: string;
+    items: Service[];
+  };
+  analysis: {
+    title: string;
+    intro: string;
+    stepLabel: string;
+    replay: string;
+    steps: Step[];
+    cta: string;
+  };
   references: { title: string; intro: string; items: Reference[] };
-  values: { title: string; intro: string; items: Value[] };
-  network: { title: string; intro: string; items: Value[] };
+  network: { title: string; tagline: string; intro: string; items: Value[] };
   team: { title: string; intro: string; email: string; phone: string };
-  footer: { orgNo: string; rights: string };
+  footer: {
+    orgNo: string;
+    rights: string;
+    tagline: string;
+    navTitle: string;
+    contactTitle: string;
+    contactCta: string;
+    toTop: string;
+  };
   notFound: { title: string; body: string; home: string };
 };
 
@@ -31,63 +57,65 @@ const references: Record<Locale, Reference[]> = {
   sv: [
     {
       company: "CaMa Gruppen",
-      quote:
-        "Partnerskapet med Mantell ger oss trygg lagerdrift, strategiskt stöd och stärkt logistik.",
+      focus: "Lagerdrift",
+      did: "Som partner står vi för en trygg lagerdrift och ger strategiskt stöd när logistiken utvecklas.",
     },
     {
       company: "SKG",
-      quote:
-        "Vi valde Mantell för deras helhetsgrepp från design och upphandling till genomförande.",
+      focus: "Design och upphandling",
+      did: "Vi tog ett helhetsgrepp om lagret, från design och upphandling till genomförande.",
     },
     {
       company: "Frigus AB",
-      quote: "Mantell är en central partner som med expertis och engagemang stärker Frigus.",
+      focus: "Partnerskap",
+      did: "Vi är en central partner som med expertis och engagemang stärker Frigus logistik.",
     },
     {
       company: "Robetoy AB",
-      quote:
-        "Med Mantells hjälp har vi effektiviserat lagret och står redo för framtida expansion.",
+      focus: "Effektivisering",
+      did: "Vi effektiviserade lagret och gjorde det redo för framtida expansion.",
     },
     {
       company: "Ohooj AB",
-      quote:
-        "Att ta in Mantell från start gav oss trygghet och de kunde snabbt sätta ord på våra behov.",
+      focus: "Uppstart",
+      did: "Vi var med från start, satte ord på behoven och gav lagret en trygg grund.",
     },
     {
       company: "Trendmark AB",
-      quote:
-        "Mantells analys och råd har visat vägen för bättre logistik och stärkt Trendmarks tillväxt.",
+      focus: "Analys",
+      did: "Vår analys och våra råd visade vägen till bättre logistik och stödde Trendmarks tillväxt.",
     },
   ],
   en: [
     {
       company: "CaMa Gruppen",
-      quote:
-        "Our partnership with Mantell gives us reliable warehouse operations, strategic support and stronger logistics.",
+      focus: "Warehouse operations",
+      did: "As their partner we provide reliable warehouse operations and strategic support as their logistics develops.",
     },
     {
       company: "SKG",
-      quote:
-        "We chose Mantell for their end-to-end approach, from design and procurement to delivery.",
+      focus: "Design and procurement",
+      did: "We took an end-to-end approach to the warehouse, from design and procurement to delivery.",
     },
     {
       company: "Frigus AB",
-      quote: "Mantell is a key partner whose expertise and commitment make Frigus stronger.",
+      focus: "Partnership",
+      did: "We are a key partner, bringing expertise and commitment to strengthen Frigus' logistics.",
     },
     {
       company: "Robetoy AB",
-      quote:
-        "With Mantell's help we've streamlined our warehouse and are ready for future expansion.",
+      focus: "Efficiency",
+      did: "We streamlined the warehouse and made it ready for future expansion.",
     },
     {
       company: "Ohooj AB",
-      quote:
-        "Bringing Mantell in from the start gave us confidence, and they quickly put our needs into words.",
+      focus: "Start-up",
+      did: "We were involved from the start, put their needs into words and gave the warehouse a solid foundation.",
     },
     {
       company: "Trendmark AB",
-      quote:
-        "Mantell's analysis and advice showed the way to better logistics and strengthened Trendmark's growth.",
+      focus: "Analysis",
+      did: "Our analysis and advice showed the way to better logistics and supported Trendmark's growth.",
     },
   ],
 };
@@ -111,30 +139,45 @@ export const ui: Record<Locale, Dictionary> = {
       analysis: "Nulägesanalys",
       references: "Kunder",
       network: "Lagerverket",
-      team: "Kontakt",
+      contact: "Kontakta oss",
     },
     hero: {
-      title: "Er logistikutveckling är vårt fokus.",
+      title: "Er logistikutveckling är vårt fokus",
       lead: "Vi hittar flaskhalsarna i ert lager, visar vad de kostar och hjälper er att åtgärda dem. Med analyser, erfarna lagerchefer och ett långsiktigt partnerskap.",
-      cta: "Boka en kostnadsfri nulägesanalys",
-      call: "eller ring Anders på 0760-23 00 83",
     },
     services: {
       title: "Så hjälper vi er att växa",
       intro:
-        "Som partner ger Mantell er både lösningar på akuta utmaningar och en långsiktig strategi för hållbar och lönsam logistik.",
+        "Som partner ger Mantell er både lösningar på akuta utmaningar och en långsiktig strategi för hållbar och lönsam logistik, med kvalitet, mätbara resultat och nära samarbete som grund.",
+      scaleStart: "Akut behov",
+      scaleEnd: "Långsiktigt partnerskap",
       items: [
         {
-          title: "Framtidsanalys",
-          body: "Vi kartlägger flöden, kostnader och produktivitet och identifierar flaskhalsarna. Ni får en tydlig åtgärdsplan för bättre effektivitet, leveranskvalitet och kundnöjdhet.",
+          title: "Interimistisk lagerledning",
+          fit: "När lagret står utan ledning eller mitt i en stor förändring.",
+          points: [
+            "Erfaren lagerchef på plats snabbt",
+            "Stabil drift under omställningen",
+            "Förändringsarbetet drivs vidare",
+          ],
         },
         {
-          title: "Interimistisk lagerledning",
-          body: "Erfarna lagerchefer som snabbt tar över ledningen vid omställning eller tillväxt. De håller driften stabil och driver förändringsarbetet framåt.",
+          title: "Framtidsanalys",
+          fit: "När ni planerar för tillväxt, nya flöden eller ett nytt lager.",
+          points: [
+            "Utgår från nulägesanalysen",
+            "Underlag för layout, bemanning och system",
+            "En plan som håller när ni växer",
+          ],
         },
         {
           title: "Strategisk driftpartner",
-          body: "Vi tar ansvar för den dagliga lagerdriften och utvecklar samtidigt layout, processer och arbetssätt, så att lagret växer med verksamheten.",
+          fit: "När ni vill lämna över driften och lägga kraften på kärnverksamheten.",
+          points: [
+            "Ansvar för den dagliga driften",
+            "Löpande utveckling av layout och processer",
+            "Ett lager som växer med verksamheten",
+          ],
         },
       ],
     },
@@ -142,6 +185,8 @@ export const ui: Record<Locale, Dictionary> = {
       title: "Kostnadsfri nulägesanalys",
       intro:
         "Första steget är en analys av ert lager, utan kostnad. Den ger er underlag för att minska kostnader, höja kvaliteten och effektivisera.",
+      stepLabel: "Steg",
+      replay: "Spela upp steg",
       steps: [
         {
           title: "En nulägesbild av lagret",
@@ -160,29 +205,13 @@ export const ui: Record<Locale, Dictionary> = {
     },
     references: {
       title: "Från vision till resultat",
-      intro: "Några av de företag vi har hjälpt att ta nästa steg.",
+      intro: "Några av de företag vi har hjälpt att ta nästa steg, och vad vi gjorde för dem.",
       items: references.sv,
-    },
-    values: {
-      title: "Det vi tror på",
-      intro: "Vi hjälper människor och företag att växa, med kunskap, hälsa och styrka som grund.",
-      items: [
-        {
-          title: "Kvalitet",
-          body: "Fokus, noggrannhet och hög standard i allt vi gör. Rätt balans mellan arbete och återhämtning ger resultat som håller över tid.",
-        },
-        {
-          title: "Resultat",
-          body: "Vi mäter och levererar konkreta förbättringar. Med fokus och struktur blir arbetet effektivt och resultaten tydliga i hela logistikkedjan.",
-        },
-        {
-          title: "Samarbete",
-          body: "Vi bygger relationer på öppenhet och tillit. Tillsammans med våra kunder skapar vi drivkraft och framgång.",
-        },
-      ],
     },
     network: {
       title: "Lagerverket",
+      tagline:
+        "En mötesplats för samarbete, erfarenhetsutbyte och problemlösning för personer inom logistik, lager och supply chain.",
       intro:
         "De bästa resultaten skapas tillsammans. Lagerverket är vårt öppna nätverk för människor inom logistik, lager och supply chain.",
       items: [
@@ -203,11 +232,20 @@ export const ui: Record<Locale, Dictionary> = {
     team: {
       title: "Prata med oss",
       intro:
-        "Vi som grundade Mantell har lång erfarenhet av logistik och verksamhetsutveckling, i Sverige och internationellt. Hör av dig direkt till den av oss som passar bäst.",
+        "Vi har lång erfarenhet av logistik och verksamhetsutveckling, i Sverige och internationellt. Hör av dig direkt till den av oss som passar bäst.",
       email: "E-post",
       phone: "Telefon",
     },
-    footer: { orgNo: "Org.nr", rights: "Alla rättigheter förbehållna." },
+    footer: {
+      orgNo: "Org.nr",
+      rights: "Alla rättigheter förbehållna.",
+      tagline:
+        "Logistik- och verksamhetsutveckling i Göteborg, från nulägesanalys till långsiktigt partnerskap.",
+      navTitle: "På sidan",
+      contactTitle: "Kontakt",
+      contactCta: "Prata med oss",
+      toTop: "Till toppen",
+    },
     notFound: {
       title: "Sidan finns inte",
       body: "Länken kan vara gammal eller felstavad.",
@@ -232,30 +270,45 @@ export const ui: Record<Locale, Dictionary> = {
       analysis: "Assessment",
       references: "Clients",
       network: "Lagerverket",
-      team: "Contact",
+      contact: "Contact us",
     },
     hero: {
-      title: "Your logistics development is our focus.",
+      title: "Your logistics development is our focus",
       lead: "We find the bottlenecks in your warehouse, show what they cost and help you fix them. Through analysis, experienced warehouse managers and long-term partnership.",
-      cta: "Book a free assessment",
-      call: "or call Anders on +46 760 23 00 83",
     },
     services: {
       title: "How we help you grow",
       intro:
-        "As your partner, Mantell solves urgent challenges and builds a long-term strategy for sustainable, profitable logistics.",
+        "As your partner, Mantell solves urgent challenges and builds a long-term strategy for sustainable, profitable logistics, built on quality, measurable results and close collaboration.",
+      scaleStart: "Urgent need",
+      scaleEnd: "Long-term partnership",
       items: [
         {
-          title: "Future analysis",
-          body: "We map flows, costs and productivity and identify the bottlenecks. You get a clear action plan for better efficiency, delivery quality and customer satisfaction.",
+          title: "Interim warehouse management",
+          fit: "When the warehouse is without a manager or in the middle of major change.",
+          points: [
+            "An experienced manager on site, fast",
+            "Stable operations through the change",
+            "Improvement work keeps moving",
+          ],
         },
         {
-          title: "Interim warehouse management",
-          body: "Experienced warehouse managers who quickly take charge during change or growth. They keep operations stable while driving improvement.",
+          title: "Future analysis",
+          fit: "When you are planning for growth, new flows or a new warehouse.",
+          points: [
+            "Builds on the warehouse assessment",
+            "A basis for layout, staffing and systems",
+            "A plan that holds as you grow",
+          ],
         },
         {
           title: "Strategic operations partner",
-          body: "We take responsibility for daily warehouse operations while developing layout, processes and ways of working, so the warehouse grows with the business.",
+          fit: "When you want to hand over operations and focus on your core business.",
+          points: [
+            "Responsibility for daily operations",
+            "Ongoing development of layout and processes",
+            "A warehouse that grows with the business",
+          ],
         },
       ],
     },
@@ -263,6 +316,8 @@ export const ui: Record<Locale, Dictionary> = {
       title: "Free warehouse assessment",
       intro:
         "The first step is an assessment of your warehouse, free of charge. It gives you a basis for lowering costs, raising quality and working more efficiently.",
+      stepLabel: "Step",
+      replay: "Replay step",
       steps: [
         {
           title: "A snapshot of your warehouse",
@@ -281,29 +336,13 @@ export const ui: Record<Locale, Dictionary> = {
     },
     references: {
       title: "From vision to results",
-      intro: "Some of the companies we have helped take the next step.",
+      intro: "Some of the companies we have helped take the next step, and what we did for them.",
       items: references.en,
-    },
-    values: {
-      title: "What we believe in",
-      intro: "We help people and companies grow, built on knowledge, health and strength.",
-      items: [
-        {
-          title: "Quality",
-          body: "Focus, precision and high standards in everything we do. The right balance between work and recovery gives results that last.",
-        },
-        {
-          title: "Results",
-          body: "We measure and deliver concrete improvements. Focus and structure make the work efficient and the results clear across the supply chain.",
-        },
-        {
-          title: "Collaboration",
-          body: "We build relationships on openness and trust. Together with our clients we create momentum and success.",
-        },
-      ],
     },
     network: {
       title: "Lagerverket",
+      tagline:
+        "A meeting place for collaboration, shared experience and problem solving for people in logistics, warehousing and supply chain.",
       intro:
         "The best results are created together. Lagerverket is our open network for people in logistics, warehousing and supply chain.",
       items: [
@@ -324,11 +363,20 @@ export const ui: Record<Locale, Dictionary> = {
     team: {
       title: "Talk to us",
       intro:
-        "Mantell's founders have long experience in logistics and business development, in Sweden and internationally. Get in touch directly with the person best suited to help.",
+        "We have long experience in logistics and business development, in Sweden and internationally. Get in touch directly with the person best suited to help.",
       email: "Email",
       phone: "Phone",
     },
-    footer: { orgNo: "Reg. no.", rights: "All rights reserved." },
+    footer: {
+      orgNo: "Reg. no.",
+      rights: "All rights reserved.",
+      tagline:
+        "Logistics and business development in Gothenburg, from first assessment to long-term partnership.",
+      navTitle: "On this page",
+      contactTitle: "Contact",
+      contactCta: "Talk to us",
+      toTop: "Back to top",
+    },
     notFound: {
       title: "Page not found",
       body: "The link may be outdated or mistyped.",

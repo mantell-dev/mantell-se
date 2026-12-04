@@ -1,0 +1,252 @@
+---
+import FlowIcon from "./FlowIcon.astro";
+import type { Locale } from "../i18n/ui";
+import { t } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale).analysis;
+const icons = ["nulage", "flaskhals", "plan"] as const;
+---
+
+<section id="nulagesanalys" class="section analysis" aria-labelledby="analys-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="analys-title">{d.title}</h2>
+      <p class="lead">{d.intro}</p>
+    </div>
+
+    <ol role="list" class="steps" data-flow-steps>
+      {d.steps.map((step, i) => (
+        <li class="step" data-step>
+          <button class="replay" type="button" data-replay>
+            <span class="plate">
+              <FlowIcon kind={icons[i] ?? "plan"} class="step-icon" />
+            </span>
+            <span class="marker" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span class="visually-hidden">
+              {d.replay} {i + 1}
+            </span>
+          </button>
+          <h3>
+            <span class="visually-hidden">
+              {d.stepLabel} {i + 1}:{" "}
+            </span>
+            {step.title}
+          </h3>
+          <p>{step.body}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="cta">
+      <a class="button" href="#kontakt">
+        {d.cta}
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .analysis {
+    background: var(--bg);
+  }
+
+  .steps {
+    --plate: 4rem;
+    --marker: 2.75rem;
+    --gap: var(--space-l);
+    --collapsed: scaleY(0);
+    display: grid;
+    gap: var(--gap);
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--marker) minmax(0, 1fr);
+    grid-template-areas:
+      "head head"
+      ". title"
+      ". text";
+    align-content: start;
+    column-gap: var(--space-m);
+    row-gap: 0.4rem;
+  }
+
+  .step:not(:last-child)::before,
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--marker) / 2 - 1.5px);
+    top: calc(var(--plate) / 2);
+    width: 3px;
+    height: calc(100% + var(--gap));
+  }
+
+  .step:not(:last-child)::before {
+    background: var(--line);
+  }
+
+  .step:not(:last-child)::after {
+    background: var(--highlight);
+    transform-origin: top left;
+    transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  :global(.js) .step:not([data-state="done"])::after {
+    transform: var(--collapsed);
+  }
+
+  .replay {
+    grid-area: head;
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .replay:focus-visible {
+    outline-offset: 6px;
+    border-radius: var(--radius);
+  }
+
+  .plate {
+    order: 1;
+    display: grid;
+    place-items: center;
+    width: var(--plate);
+    height: var(--plate);
+    border-radius: 50%;
+    background: var(--plate-bg);
+    transition: background-color 0.3s ease;
+  }
+
+  .replay:hover .plate {
+    background: color-mix(in srgb, var(--plate-bg) 82%, var(--sea));
+  }
+
+  .step-icon {
+    width: 66%;
+    height: 66%;
+    color: var(--heading);
+  }
+
+  .marker {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--marker);
+    height: var(--marker);
+    border-radius: 50%;
+    border: 3px solid var(--highlight);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    transition:
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  :global(.js) .step:not([data-state="done"]) .marker {
+    border-color: var(--line);
+    color: var(--text-muted);
+  }
+
+  .step[data-state="done"] .marker {
+    animation: arrive 0.9s var(--ease-out);
+  }
+
+  @keyframes arrive {
+    from {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--highlight) 45%, transparent);
+    }
+    to {
+      box-shadow: 0 0 0 14px transparent;
+    }
+  }
+
+  .step h3 {
+    grid-area: title;
+    color: var(--heading);
+  }
+
+  .step p {
+    grid-area: text;
+    color: var(--text-muted);
+    max-width: var(--measure);
+  }
+
+  .cta {
+    margin-top: var(--space-xl);
+  }
+
+  .step[data-reset]::after,
+  .step[data-reset] :global(*) {
+    transition: none;
+  }
+
+  @media (width > 52rem) {
+    .analysis .section-head {
+      margin-inline: auto;
+      margin-bottom: var(--space-xl);
+      text-align: center;
+    }
+
+    .steps {
+      --plate: 9rem;
+      --collapsed: scaleX(0);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .step {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "head"
+        "title"
+        "text";
+      justify-items: center;
+      row-gap: var(--space-s);
+      text-align: center;
+    }
+
+    .step:not(:last-child)::before,
+    .step:not(:last-child)::after {
+      top: calc(var(--plate) + var(--space-m) + var(--marker) / 2 - 1.5px);
+      left: 50%;
+      width: calc(100% + var(--gap));
+      height: 3px;
+    }
+
+    .replay {
+      flex-direction: column;
+      justify-self: center;
+      margin-bottom: var(--space-xs);
+    }
+
+    .plate {
+      order: 0;
+    }
+
+    .step p {
+      max-width: 30ch;
+    }
+
+    .cta {
+      text-align: center;
+    }
+  }
+</style>
