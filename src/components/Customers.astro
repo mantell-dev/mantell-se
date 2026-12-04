@@ -1,0 +1,141 @@
+---
+import { customerLogos } from "../data/customers";
+import type { Locale } from "../i18n/ui";
+import { t } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale).references;
+---
+
+<section id="kunder" class="section customers" aria-labelledby="kunder-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="kunder-title">{d.title}</h2>
+      <p class="lead">{d.intro}</p>
+    </div>
+    <ul role="list" class="grid">
+      {d.items.map((c) => (
+        <li class="customer">
+          <div class="mark">
+            <h3 class="wordmark">
+              {customerLogos[c.company] ? (
+                <span
+                  class="logo"
+                  data-logo={customerLogos[c.company]}
+                  role="img"
+                  aria-label={c.company}
+                />
+              ) : (
+                c.company
+              )}
+            </h3>
+          </div>
+          <div class="body">
+            <p class="focus">{c.focus}</p>
+            <p class="did">{c.did}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .customers {
+    background: var(--surface);
+  }
+
+  .section-head {
+    max-width: none;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-m);
+  }
+
+  .customer {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    min-height: 7.5rem;
+    padding: var(--space-m);
+    background: var(--tint);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wordmark {
+    color: var(--heading);
+    font-size: var(--step-2);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-align: center;
+  }
+
+  /* Logos are masks so they take the heading colour in both themes. Each one
+     gets the same area, so wide and square marks look about equally large. */
+  .logo {
+    --area: 17;
+    display: block;
+    width: calc(sqrt(var(--area) * var(--ratio)) * 1rem);
+    max-width: 100%;
+    aspect-ratio: var(--ratio);
+    background: var(--heading);
+    mask: center / contain no-repeat;
+  }
+
+  .logo[data-logo="frigus"] {
+    --ratio: 197 / 173;
+    --area: 20;
+    mask-image: url("/kunder/frigus.png");
+  }
+
+  .logo[data-logo="ohooj"] {
+    --ratio: 572 / 139;
+    mask-image: url("/kunder/ohooj.png");
+  }
+
+  .logo[data-logo="robetoy"] {
+    --ratio: 709 / 113;
+    mask-image: url("/kunder/robetoy.svg");
+  }
+
+  .logo[data-logo="trendmark"] {
+    --ratio: 611 / 172;
+    mask-image: url("/kunder/trendmark.png");
+  }
+
+  .body {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xs);
+    padding: var(--space-m);
+  }
+
+  .focus {
+    justify-self: start;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--highlight-text);
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+
+  .did {
+    color: var(--text-muted);
+  }
+</style>

@@ -1,0 +1,198 @@
+---
+import FlowIcon from "./FlowIcon.astro";
+import type { Locale } from "../i18n/ui";
+import { t } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale).services;
+const icons = ["person", "kurva", "kugghjul"] as const;
+---
+
+<section id="tjanster" class="section services" aria-labelledby="tjanster-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="tjanster-title">{d.title}</h2>
+      <p class="lead">{d.intro}</p>
+    </div>
+
+    <div class="scale">
+      <p class="scale-label start">{d.scaleStart}</p>
+      <ol role="list" class="stations" data-flow-steps data-interval="450">
+        {d.items.map((item, i) => (
+          <li class="station" data-step>
+            <span class="plate">
+              <FlowIcon kind={icons[i] ?? "kurva"} class="station-icon" />
+            </span>
+            <div class="station-body">
+              <h3>{item.title}</h3>
+              <p class="fit">{item.fit}</p>
+              <ul role="list" class="points">
+                {item.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="scale-label end">{d.scaleEnd}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    background: var(--surface);
+  }
+
+  .scale {
+    --plate: 4rem;
+    --rail: 4px;
+    --collapsed: scaleY(0);
+    display: grid;
+    grid-template-areas:
+      "start"
+      "list"
+      "end";
+    gap: var(--space-m);
+  }
+
+  .scale-label {
+    font-size: var(--step--1);
+    font-weight: 650;
+    color: var(--text-muted);
+  }
+
+  .start {
+    grid-area: start;
+  }
+
+  .end {
+    grid-area: end;
+  }
+
+  .stations {
+    grid-area: list;
+    position: relative;
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .stations::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--plate) / 2 - var(--rail) / 2);
+    width: var(--rail);
+    border-radius: var(--rail);
+    background: linear-gradient(var(--sea), var(--heading));
+    transform-origin: top left;
+    transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  :global(.js) .stations:not(:has([data-state="done"]))::before {
+    transform: var(--collapsed);
+  }
+
+  .station {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--plate) minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    column-gap: var(--space-m);
+  }
+
+  .plate {
+    display: grid;
+    place-items: center;
+    width: var(--plate);
+    height: var(--plate);
+    border: 1px solid color-mix(in srgb, var(--sea) 30%, transparent);
+    border-radius: 50%;
+    background: var(--plate-bg);
+    box-shadow: 0 0 0 8px var(--surface);
+  }
+
+  .station-icon {
+    width: 64%;
+    height: 64%;
+    color: var(--heading);
+  }
+
+  .station-body {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: var(--measure);
+  }
+
+  .station h3 {
+    color: var(--heading);
+  }
+
+  .fit {
+    color: var(--text-muted);
+  }
+
+  .points {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: var(--space-s);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--line);
+  }
+
+  .points li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .points li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.5em;
+    width: 0.85rem;
+    height: 0.45rem;
+    border-left: 2px solid var(--highlight);
+    border-bottom: 2px solid var(--highlight);
+    transform: rotate(-45deg);
+  }
+
+  @media (width > 52rem) {
+    .scale {
+      --plate: 5.5rem;
+      --collapsed: scaleX(0);
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "start end"
+        "list list";
+      row-gap: var(--space-s);
+    }
+
+    .stations {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-l);
+    }
+
+    .stations::before {
+      top: calc(var(--plate) / 2 - var(--rail) / 2);
+      bottom: auto;
+      left: 0;
+      right: 0;
+      width: auto;
+      height: var(--rail);
+      background: linear-gradient(90deg, var(--sea), var(--heading));
+    }
+
+    .station {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-m);
+    }
+  }
+</style>

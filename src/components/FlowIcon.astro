@@ -1,0 +1,97 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import logo from "../../profil/kalla/logotyp.json";
+
+interface Props extends HTMLAttributes<"svg"> {
+  kind: "nulage" | "flaskhals" | "plan" | "kurva" | "person" | "kugghjul";
+}
+
+const { kind, class: className, ...rest } = Astro.props;
+---
+
+<svg
+  class:list={["flow-icon", className]}
+  viewBox="0 1 38 40"
+  aria-hidden="true"
+  focusable="false"
+  {...rest}
+>
+  <path class="box" d={logo.box}></path>
+  {kind === "nulage" && (
+    <>
+      <path class="detail" d="M10.5 23h6.5v6.5h-6.5zM10.5 13.5h6.5V20h-6.5z" pathLength="1" />
+      <path class="detail accent" d="M20 23h6.5v6.5H20z" pathLength="1" />
+    </>
+  )}
+  {kind === "flaskhals" && (
+    <>
+      <path class="detail" d="M11 13h16l-6 8v7.5h-4V21z" pathLength="1" />
+      <circle class="spot" cx="19" cy="21" r="2.5" />
+    </>
+  )}
+  {kind === "plan" && <path class="detail accent" d={logo.check} pathLength="1" />}
+  {kind === "kurva" && (
+    <path class="detail accent" d="M10.5 28.5l5.5-6 4 3.5 7.5-9M22.5 17h5v5" pathLength="1" />
+  )}
+  {kind === "person" && (
+    <path
+      class="detail accent"
+      d="M15.5 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M12 30c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5"
+      pathLength="1"
+    />
+  )}
+  {kind === "kugghjul" && (
+    <path
+      class="detail accent"
+      d="M12.5 21a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M16.5 21a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M19 12v2.5M19 27.5v2.5M10 21h2.5M25.5 21h2.5M12.6 14.6l1.8 1.8M23.6 25.6l1.8 1.8M12.6 27.4l1.8-1.8M23.6 16.4l1.8-1.8"
+      pathLength="1"
+    />
+  )}
+</svg>
+
+<style>
+  .flow-icon {
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .flow-icon {
+    transition:
+      color 0.4s ease,
+      opacity 0.4s ease;
+  }
+
+  .detail {
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 0.9s var(--ease-out) 0.15s;
+  }
+
+  .accent {
+    stroke: var(--highlight);
+  }
+
+  .spot {
+    fill: var(--highlight);
+    stroke: none;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.5s var(--ease-out) 0.7s;
+  }
+
+  :global(.js [data-step]:not([data-state="done"])) .flow-icon {
+    color: var(--text-muted);
+    opacity: 0.55;
+  }
+
+  :global(.js [data-step]:not([data-state="done"])) .detail {
+    stroke-dashoffset: 1;
+  }
+
+  :global(.js [data-step]:not([data-state="done"])) .spot {
+    transform: scale(0);
+  }
+</style>

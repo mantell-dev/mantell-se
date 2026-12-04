@@ -1,0 +1,115 @@
+---
+import type { Locale } from "../i18n/ui";
+import { t } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale).network;
+---
+
+<section id="lagerverket" class="section network ambient" aria-labelledby="network-title">
+  <div class="wrap layout">
+    <div class="intro">
+      <span class="plate" aria-hidden="true">
+        <svg class="handshake" viewBox="0 0 64 40" focusable="false">
+          <path d="M3 9h8v20H3M61 9h-8v20h8"></path>
+          <path d="M11 12l7-2 6 1.5 4.5-2.5L36 7l9 3.5 8 1.5"></path>
+          <path d="M36 7l-10 7.5c-1.8 1.4-1.6 3.8.6 4.4 1.6.5 3.3-.1 4.6-1.1L37 13.5l12 10.5c1.3 1.2 1 3.2-.6 3.8-1 .4-2.1.2-2.9-.5"></path>
+          <path d="M53 26l-4 1.8M11 26l4.5 1.5 6 5.2c1 .9 2.6.8 3.4-.2.8-1 .6-2.4-.3-3.2M24.5 33.5c1 .9 2.6.8 3.4-.2.8-1 .6-2.4-.3-3.2l-3-2.6M28 34c1 .9 2.6.8 3.4-.2.8-1 .6-2.4-.3-3.2l-2.5-2.2M31.5 33.6c1 .7 2.4.5 3.2-.4l11-6.4"></path>
+        </svg>
+      </span>
+      <h2 id="network-title">{d.title}</h2>
+      <p class="lead">{d.tagline}</p>
+      <p class="text">{d.intro}</p>
+    </div>
+
+    <ul role="list" class="points">
+      {d.items.map((n) => (
+        <li>
+          <h3>{n.title}</h3>
+          <p>{n.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-l) var(--space-xl);
+    align-items: center;
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-s);
+    justify-items: start;
+  }
+
+  .plate {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: var(--space-xs);
+    border: 1px solid color-mix(in srgb, var(--sea) 30%, transparent);
+    border-radius: 50%;
+    background: var(--surface);
+  }
+
+  .handshake {
+    width: 70%;
+    height: auto;
+    overflow: visible;
+    fill: none;
+    stroke: var(--heading);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .text {
+    max-width: var(--measure);
+    color: var(--text);
+  }
+
+  .points {
+    display: grid;
+    padding: var(--space-xs) var(--space-m);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) * 2);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .points li {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: var(--space-m);
+  }
+
+  .points li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .points h3 {
+    color: var(--heading);
+    font-size: var(--step-0);
+    font-weight: 650;
+  }
+
+  .points p {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 52rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,183 @@
+---
+import { company, team } from "../data/team";
+import type { Locale } from "../i18n/ui";
+import { t } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale).team;
+---
+
+<section id="kontakt" class="section team" aria-labelledby="kontakt-title">
+  <div class="wrap">
+    <div class="head">
+      <div class="section-head">
+        <h2 id="kontakt-title">{d.title}</h2>
+        <p class="lead">{d.intro}</p>
+      </div>
+      <address class="office">
+        {company.name}
+        <br />
+        {company.address}
+      </address>
+    </div>
+
+    <ul role="list" class="people">
+      {team.map((p) => (
+        <li class="person">
+          <span class="avatar" aria-hidden="true">
+            {p.initials}
+          </span>
+          <h3>{p.name}</h3>
+          <p class="role">{p.role[locale]}</p>
+          {(p.email || p.phone) && (
+            <dl class="contact">
+              {p.email && (
+                <div>
+                  <dt>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="3" y="5.5" width="18" height="13" rx="2" />
+                      <path d="M3.5 7l8.5 6 8.5-6" />
+                    </svg>
+                    <span class="visually-hidden">{d.email}</span>
+                  </dt>
+                  <dd>
+                    <a href={`mailto:${p.email}`}>{p.email}</a>
+                  </dd>
+                </div>
+              )}
+              {p.phone && (
+                <div>
+                  <dt>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" />
+                    </svg>
+                    <span class="visually-hidden">{d.phone}</span>
+                  </dt>
+                  <dd>
+                    <a href={p.phone.href}>
+                      {locale === "sv" ? p.phone.display : p.phone.international}
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .team {
+    background: var(--bg);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-m) var(--space-xl);
+    margin-bottom: var(--space-l);
+  }
+
+  .head .section-head {
+    margin-bottom: 0;
+  }
+
+  .office {
+    font-style: normal;
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    line-height: 1.7;
+  }
+
+  .people {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+    gap: var(--space-m);
+  }
+
+  /* Subgrid keeps name, role and contact on the same lines across a row of cards. */
+  .person {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.25rem;
+    padding: var(--space-m);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--surface);
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: var(--space-s);
+    border-radius: 50%;
+    background: var(--plate-bg);
+    border: 1px solid color-mix(in srgb, var(--sea) 30%, transparent);
+    color: var(--heading);
+    font-size: var(--step-1);
+    font-weight: 650;
+  }
+
+  .person h3 {
+    color: var(--heading);
+    font-size: var(--step-0);
+    font-weight: 650;
+  }
+
+  .role {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+
+  .contact {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    width: 100%;
+    margin: var(--space-s) 0 0;
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--line);
+    font-size: var(--step--1);
+  }
+
+  .contact div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .contact dt {
+    display: grid;
+    color: var(--highlight);
+  }
+
+  .contact svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contact dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+</style>
