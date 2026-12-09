@@ -50,8 +50,9 @@ const d = t(locale);
          are 880 units long so they draw in step. -->
     <g transform="translate(1040 188) scale(3.2)">
       <linearGradient id="hero-guide" gradientUnits="userSpaceOnUse" x1="-830" x2="-8">
-        <stop class="guide-stop" offset="0" stop-opacity="0.6"></stop>
-        <stop class="guide-stop" offset="0.8" stop-opacity="0.6"></stop>
+        <stop class="guide-stop" offset="0" stop-opacity="0"></stop>
+        <stop class="guide-stop" offset="0.6" stop-opacity="0.8"></stop>
+        <stop class="guide-stop" offset="0.92" stop-opacity="0.8"></stop>
         <stop class="guide-stop" offset="1" stop-opacity="0"></stop>
       </linearGradient>
       <path class="guide" d="M-830 24.5H50.2" pathLength="1"></path>
@@ -76,12 +77,32 @@ const d = t(locale);
   .hero {
     --art-edge: max(0px, (100% - var(--content)) / 2 - 4rem);
     --lane-edge: max(0px, (100% - var(--content)) / 2 - 14rem);
+    --lane-w: min(1200px, max(100cqi, 44rem));
+    container-type: inline-size;
     min-height: 34rem;
     padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem) clamp(7.5rem, 4.5rem + 5vw, 9rem);
   }
 
   .hero::before {
     display: var(--on-light);
+  }
+
+  /* Paints the hero below the line in the next section's colour, so the line becomes
+     the hero's lower edge. In the lane's viewBox the line sits 69.6 units above the
+     bottom, and 69.6 / 1200 of the lane's width is 0.058. */
+  .hero {
+    background:
+      linear-gradient(var(--surface) 0 0) bottom / 100% 2px no-repeat,
+      light-dark(var(--mist), var(--deep));
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: calc(var(--lane-w) * 0.058);
+    background: var(--surface);
   }
 
   /* The illustration's empty left side fades into the hero background. */
@@ -134,7 +155,7 @@ const d = t(locale);
     position: absolute;
     right: var(--lane-edge);
     bottom: 0;
-    width: min(1200px, max(100%, 44rem));
+    width: var(--lane-w);
     max-width: none;
     height: auto;
     overflow: visible;
