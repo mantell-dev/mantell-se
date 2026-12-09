@@ -7,8 +7,6 @@ import sharp from "sharp";
 import PDFDocument from "pdfkit";
 import SVGtoPDF from "svg-to-pdfkit";
 
-const VIKT = Number(process.env.VIKT ?? 475);
-
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "..");
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -40,16 +38,16 @@ const VARIANTER = {
 
 const BOX =
   "M26 7H11.5C7.6 7 5 9.6 5 13.5V28.5C5 32.4 7.6 35 11.5 35H26.5C30.4 35 33 32.4 33 28.5V19";
-const CHECK = "M10.5 19.5L17.5 26.5L37 4";
 const BOX_CENTER_X = 19;
+const LINJE = 4.4;
 
-const saira = fontkit
-  .openSync(join(root, "typsnitt/Saira/Saira-VariableFont_wdth,wght.ttf"))
-  .getVariation({ wght: VIKT, wdth: 100 });
+const font = fontkit.openSync(join(root, "typsnitt/Source Sans 3/SourceSans3-Medium.ttf"));
+// cv04 gives the straight l without a tail.
+const FEATURES = ["cv04"];
 
 function text(str, x, y, size) {
-  const scale = size / saira.unitsPerEm;
-  const run = saira.layout(str);
+  const scale = size / font.unitsPerEm;
+  const run = font.layout(str, FEATURES);
   const out = [];
   let pen = 0;
   run.glyphs.forEach((glyph, i) => {
@@ -121,38 +119,54 @@ function bounds(commands) {
   return { x1: Math.min(...xs), y1: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys) };
 }
 
+const F = 100;
+const glyphTop = (char) => (font.layout(char, FEATURES).glyphs[0].bbox.maxY / font.unitsPerEm) * F;
+const CAP = glyphTop("M");
+const S = CAP / (28 + LINJE);
+const ICON_TY = F - CAP / 2 - 21 * S;
+
+// The box spans the cap height, and the check's top edge ends level with the top of the l.
+const TIP = (() => {
+  const dx = 19.5;
+  const dy = 22.5;
+  const y = (F - glyphTop("l") - ICON_TY) / S + (dx / Math.hypot(dx, dy) / 2) * LINJE;
+  return [r2(17.5 + (dx * (26.5 - y)) / dy), r2(y)];
+})();
+const CHECK = `M10.5 19.5L17.5 26.5L${TIP[0]} ${TIP[1]}`;
+
 function iconBounds(sw) {
-  const dx = 37 - 17.5;
-  const dy = 4 - 26.5;
+  const dx = TIP[0] - 17.5;
+  const dy = TIP[1] - 26.5;
   const len = Math.hypot(dx, dy);
   const nx = -dy / len;
   const ny = dx / len;
-  return { x1: 5 - sw / 2, y1: 4 - (ny * sw) / 2, x2: 37 + (nx * sw) / 2, y2: 35 + sw / 2 };
+  return {
+    x1: 5 - sw / 2,
+    y1: TIP[1] - (ny * sw) / 2,
+    x2: TIP[0] + (nx * sw) / 2,
+    y2: 35 + sw / 2,
+  };
 }
 
-const F = 100;
-const S = (0.91 * F) / 40;
-const stem = (() => {
-  const b = bounds(text("l", 0, 0, F));
-  return b.x2 - b.x1;
-})();
-
 function liggande() {
-  const sw = r2(stem / S);
-  const ib = iconBounds(sw);
-  const ty = F - (35 + sw / 2) * S;
-  const word = text("Mantell", 1.11 * F, F, F);
+  const ib = iconBounds(LINJE);
+  const word = text("Mantell", 37 * S + 0.15 * F, F, F);
   const wb = bounds(word);
   return {
-    icon: { tx: 0, ty: r2(ty), s: r2(S * 1000) / 1000, sw },
+    icon: { tx: 0, ty: r2(ICON_TY), s: r2(S * 1000) / 1000, sw: LINJE },
     word: pathData(word),
-    box: { x1: ib.x1 * S, y1: Math.min(ty + ib.y1 * S, wb.y1), x2: wb.x2, y2: Math.max(F, wb.y2) },
+    box: {
+      x1: ib.x1 * S,
+      y1: Math.min(ICON_TY + ib.y1 * S, wb.y1),
+      x2: wb.x2,
+      y2: Math.max(F, wb.y2),
+    },
   };
 }
 
 function staende() {
   const s = S * 1.35;
-  const sw = r2(stem / s);
+  const sw = r2(LINJE / 1.35);
   const ib = iconBounds(sw);
   const ty = -ib.y1 * s;
   const boxBottom = ty + (35 + sw / 2) * s;
@@ -173,7 +187,7 @@ function staende() {
   };
 }
 
-function ikon(sw = r2(stem / S)) {
+function ikon(sw = LINJE) {
   const ib = iconBounds(sw);
   const side = Math.max(ib.x2 - ib.x1, ib.y2 - ib.y1);
   const cx = (ib.x1 + ib.x2) / 2;
@@ -371,7 +385,7 @@ async function main() {
   const l = layouts.liggande;
   writeFileSync(
     join(root, "kalla/logotyp.json"),
-    `${JSON.stringify({ vikt: VIKT, viewBox: viewBox(l.box).join(" "), icon: l.icon, box: BOX, check: CHECK, word: l.word }, null, 2)}\n`,
+    `${JSON.stringify({ viewBox: viewBox(l.box).join(" "), icon: l.icon, box: BOX, check: CHECK, word: l.word }, null, 2)}\n`,
   );
 
   copyFileSync(join(root, "webb/favicon.svg"), join(site, "public/favicon.svg"));
@@ -380,7 +394,7 @@ async function main() {
   mkdirSync(join(site, "public/epost"), { recursive: true });
   copyFileSync(join(root, "webb/epost-logotyp.png"), join(site, "public/epost/mantell.png"));
 
-  console.log(`Klart. Saira ${VIKT}, linje ${l.icon.sw}.`);
+  console.log(`Klart. Source Sans 3 Medium, bock till ${TIP.join(" ")}.`);
 }
 
 await main();

@@ -31,10 +31,8 @@ const HX = 132;
 const HB = W - M - HX;
 const VERSION = "Version 1.0, december 2026";
 
-const saira = fontkit
-  .openSync(join(root, "typsnitt/Saira/Saira-VariableFont_wdth,wght.ttf"))
-  .getVariation({ wght: 475, wdth: 100 });
-const xHojd = saira.layout("a").glyphs[0].bbox.maxY / saira.unitsPerEm;
+const ordbildsfont = fontkit.openSync(FONTFILER.medium);
+const xHojd = ordbildsfont.layout("a").glyphs[0].bbox.maxY / ordbildsfont.unitsPerEm;
 
 function vektor(doc, markup, x, y, w, h) {
   SVGtoPDF(doc, markup.replace(/ width="[\d.]+" height="[\d.]+"/, ""), mm(x), mm(y), {
@@ -226,7 +224,7 @@ async function logotyperna(doc) {
   });
   liten(
     doc,
-    "Ordbilden är ritad i Saira och omvandlad till kurvor. Skriv aldrig Mantell i ett typsnitt i stället för att använda filen.",
+    "Ordbilden är ritad i Source Sans 3 Medium med raka l och omvandlad till kurvor. Skriv aldrig Mantell i ett typsnitt i stället för att använda filen.",
     M,
     H - 30,
     { w: 200 },
@@ -488,7 +486,7 @@ async function typografi(doc) {
   }
   liten(
     doc,
-    "Source Sans Pro är den äldre versionen av Source Sans 3 och ser likadan ut. Saira används bara i logotypen.",
+    "Source Sans Pro är den äldre versionen av Source Sans 3 och ser likadan ut.",
     M,
     yy + 2,
   );
@@ -681,7 +679,7 @@ const MAPPAR = [
   ["01 Grafisk manual", "Logotyp, färger, typsnitt, bildspråk och exempel"],
   ["02 Logotyp", "Alla uppställningar och färger som SVG, PNG och PDF"],
   ["03 Färger", "Färgfiler för Adobe, webb och Office-temat"],
-  ["04 Typsnitt", "Source Sans 3 och Saira med installationsguide"],
+  ["04 Typsnitt", "Source Sans 3 med installationsguide"],
   ["05 Mallar", "Word, PowerPoint, Excel, Office-tema, e-postsignatur och Teams"],
   ["06 Bildmaterial", "Kollage, mönster, grafiska element och skrivbordsbakgrunder"],
   ["07 Digitalt", "Webbikoner och material för LinkedIn"],

@@ -88,23 +88,18 @@ Source Sans 3 (rubriker och brödtext)
   För Adobe-program och andra designprogram: installera filerna i mappen
   Source Sans 3.
 
-Saira (bara logotypen)
-  Ordbilden i logotypen är redan omvandlad till kurvor. Saira behövs bara
-  om någon ska rita om logotypen.
-
 Installera
   Windows: markera filerna, högerklicka och välj Installera för alla användare.
   Mac: dubbelklicka på filen och välj Installera.
 
 Licens
-  Båda typsnitten har SIL Open Font License 1.1 (OFL.txt) och får användas
+  Typsnittet har SIL Open Font License 1.1 (OFL.txt) och får användas
   fritt, även kommersiellt.
 `;
 
 function typsnitt() {
   const dir = mapp(bas, "04 Typsnitt");
-  for (const familj of ["Source Sans 3", "Saira"])
-    kopiera(join(root, "typsnitt", familj), join(dir, familj));
+  kopiera(join(root, "typsnitt", "Source Sans 3"), join(dir, "Source Sans 3"));
   writeFileSync(join(dir, "Installera typsnitten.txt"), TYPSNITT_TXT.replace(/\n/g, "\r\n"));
 }
 

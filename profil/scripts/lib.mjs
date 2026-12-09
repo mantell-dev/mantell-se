@@ -106,9 +106,9 @@ export function stycke(str, x, y, size, fill, { max = Infinity, radavstand = 1.2
     .join("");
 }
 
-export const BOX =
-  "M26 7H11.5C7.6 7 5 9.6 5 13.5V28.5C5 32.4 7.6 35 11.5 35H26.5C30.4 35 33 32.4 33 28.5V19";
-export const CHECK = "M10.5 19.5L17.5 26.5L37 4";
+export const { box: BOX, check: CHECK } = JSON.parse(
+  readFileSync(join(root, "kalla/logotyp.json"), "utf8"),
+);
 
 export function ikonform(x, y, storlek, { box, check, sw = 4.4, opacitet = 1 }) {
   const s = storlek / 40;
