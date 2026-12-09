@@ -74,8 +74,14 @@ const d = t(locale);
 
 <style>
   .hero {
+    --art-edge: max(0px, (100% - var(--content)) / 2 - 4rem);
+    --lane-edge: max(0px, (100% - var(--content)) / 2 - 14rem);
     min-height: 34rem;
     padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem) clamp(7.5rem, 4.5rem + 5vw, 9rem);
+  }
+
+  .hero::before {
+    display: var(--on-light);
   }
 
   /* The illustration's empty left side fades into the hero background. */
@@ -83,11 +89,11 @@ const d = t(locale);
     position: absolute;
     z-index: -1;
     top: 0;
-    right: 0;
+    right: var(--art-edge);
     width: auto;
     max-width: none;
     height: 100%;
-    mask-image: linear-gradient(to right, transparent, #000 30%);
+    mask-image: linear-gradient(to right, transparent, #000 30%, #000 90%, transparent);
     animation: fade-in 1.2s var(--ease-out) 0.2s backwards;
   }
 
@@ -126,7 +132,7 @@ const d = t(locale);
 
   .lane {
     position: absolute;
-    right: 0;
+    right: var(--lane-edge);
     bottom: 0;
     width: min(1200px, max(100%, 44rem));
     max-width: none;

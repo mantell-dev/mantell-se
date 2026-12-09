@@ -60,7 +60,7 @@ const icons = ["nulage", "flaskhals", "plan"] as const;
   .steps {
     --plate: 4rem;
     --marker: 2.75rem;
-    --gap: var(--space-l);
+    --gap: var(--space-xl);
     --collapsed: scaleY(0);
     display: grid;
     gap: var(--gap);
@@ -76,7 +76,7 @@ const icons = ["nulage", "flaskhals", "plan"] as const;
       ". text";
     align-content: start;
     column-gap: var(--space-m);
-    row-gap: 0.4rem;
+    row-gap: var(--space-xs);
   }
 
   .step:not(:last-child)::before,
@@ -191,7 +191,7 @@ const icons = ["nulage", "flaskhals", "plan"] as const;
   }
 
   .cta {
-    margin-top: var(--space-xl);
+    margin-top: var(--space-l);
   }
 
   .step[data-reset]::after,
@@ -202,12 +202,12 @@ const icons = ["nulage", "flaskhals", "plan"] as const;
   @media (width > 52rem) {
     .analysis .section-head {
       margin-inline: auto;
-      margin-bottom: var(--space-xl);
       text-align: center;
     }
 
     .steps {
-      --plate: 9rem;
+      --plate: 5.5rem;
+      --gap: var(--space-l);
       --collapsed: scaleX(0);
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -219,13 +219,12 @@ const icons = ["nulage", "flaskhals", "plan"] as const;
         "title"
         "text";
       justify-items: center;
-      row-gap: var(--space-s);
       text-align: center;
     }
 
     .step:not(:last-child)::before,
     .step:not(:last-child)::after {
-      top: calc(var(--plate) + var(--space-m) + var(--marker) / 2 - 1.5px);
+      top: calc(var(--plate) + var(--space-s) + var(--marker) / 2 - 1.5px);
       left: 50%;
       width: calc(100% + var(--gap));
       height: 3px;
@@ -233,8 +232,9 @@ const icons = ["nulage", "flaskhals", "plan"] as const;
 
     .replay {
       flex-direction: column;
+      gap: var(--space-s);
       justify-self: center;
-      margin-bottom: var(--space-xs);
+      margin-bottom: var(--space-s);
     }
 
     .plate {

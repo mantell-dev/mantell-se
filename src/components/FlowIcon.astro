@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import logo from "../../profil/kalla/logotyp.json";
 
 interface Props extends HTMLAttributes<"svg"> {
-  kind: "nulage" | "flaskhals" | "plan" | "kurva" | "person" | "kugghjul";
+  kind: "nulage" | "flaskhals" | "plan" | "staplar" | "person" | "kugghjul";
 }
 
 const { kind, class: className, ...rest } = Astro.props;
@@ -25,27 +25,40 @@ const { kind, class: className, ...rest } = Astro.props;
   )}
   {kind === "flaskhals" && (
     <>
-      <path class="detail" d="M11 13h16l-6 8v7.5h-4V21z" pathLength="1" />
-      <circle class="spot" cx="19" cy="21" r="2.5" />
+      <path class="detail" d="M10 14h18l-6.5 7.5V28h-5v-6.5z" pathLength="1" />
+      <path class="spot" d="M13.6 16.7h10.8l-3.3 3.8h-4.2z" />
     </>
   )}
-  {kind === "plan" && <path class="detail accent" d={logo.check} pathLength="1" />}
-  {kind === "kurva" && (
-    <path class="detail accent" d="M10.5 28.5l5.5-6 4 3.5 7.5-9M22.5 17h5v5" pathLength="1" />
+  {kind === "plan" && <path class="detail accent check" d={logo.check} pathLength="1" />}
+  {kind === "staplar" && (
+    <>
+      <path class="detail bar" d="M12.5 28v-4.5M19 28v-8.5" pathLength="1" />
+      <path class="detail bar accent" d="M25.5 28V14" pathLength="1" />
+    </>
   )}
   {kind === "person" && (
-    <path
-      class="detail accent"
-      d="M15.5 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M12 30c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5"
-      pathLength="1"
-    />
+    <>
+      <path
+        class="detail flat"
+        d="M15.5 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M12 30.5V28c0-2.5 2-4.5 4.5-4.5h5c2.5 0 4.5 2 4.5 4.5v2.5"
+        pathLength="1"
+      />
+      <path class="spot" d="M20.8 26.2h2.6v2.6h-2.6z" />
+    </>
   )}
   {kind === "kugghjul" && (
-    <path
-      class="detail accent"
-      d="M12.5 21a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M16.5 21a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M19 12v2.5M19 27.5v2.5M10 21h2.5M25.5 21h2.5M12.6 14.6l1.8 1.8M23.6 25.6l1.8 1.8M12.6 27.4l1.8-1.8M23.6 16.4l1.8-1.8"
-      pathLength="1"
-    />
+    <>
+      <path
+        class="detail"
+        d="M17.25 15.26L17.13 12.2h3.74l-.12 3.06 2.34 1.35 2.6-1.63 1.87 3.24-2.71 1.43v2.7l2.71 1.43-1.87 3.24-2.6-1.63-2.34 1.35.12 3.06h-3.74l.12-3.06-2.34-1.35-2.6 1.63-1.87-3.24 2.71-1.43v-2.7l-2.71-1.43 1.87-3.24 2.6 1.63z"
+        pathLength="1"
+      />
+      <path
+        class="detail accent"
+        d="M16.2 21a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0"
+        pathLength="1"
+      />
+    </>
   )}
 </svg>
 
@@ -57,6 +70,22 @@ const { kind, class: className, ...rest } = Astro.props;
     stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  .box,
+  .flat {
+    stroke-linecap: butt;
+  }
+
+  .bar {
+    stroke-width: 3.4;
+  }
+
+  .check {
+    stroke-width: 3.4;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+    stroke-miterlimit: 10;
   }
 
   .flow-icon {
@@ -76,9 +105,10 @@ const { kind, class: className, ...rest } = Astro.props;
 
   .spot {
     fill: var(--highlight);
-    stroke: none;
+    stroke: var(--highlight);
+    stroke-width: 1;
     transform-box: fill-box;
-    transform-origin: center;
+    transform-origin: bottom;
     transition: transform 0.5s var(--ease-out) 0.7s;
   }
 
@@ -92,6 +122,6 @@ const { kind, class: className, ...rest } = Astro.props;
   }
 
   :global(.js [data-step]:not([data-state="done"])) .spot {
-    transform: scale(0);
+    transform: scaleY(0);
   }
 </style>
