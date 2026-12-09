@@ -60,8 +60,7 @@ const links = [
         © {year} {company.name}. {dict.footer.rights}
       </p>
       <p>
-        {dict.footer.orgNo}
-        {company.orgNo}
+        {dict.footer.orgNo} {company.orgNo}
       </p>
       <a class="top" href="#main">
         {dict.footer.toTop}
@@ -205,14 +204,39 @@ const links = [
   @media (max-width: 30rem) {
     .columns {
       grid-template-columns: 1fr;
+      gap: 0;
+      padding-bottom: 0;
+    }
+
+    .brand {
+      padding-bottom: var(--space-l);
     }
 
     .column {
+      padding: var(--space-m) 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .column ul {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-m);
+    }
+
+    .legal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.25rem var(--space-m);
+    }
+
+    .legal p + p {
       padding-left: 0;
       border-left: 0;
     }
 
     .top {
+      grid-column: 2;
+      grid-row: 1 / span 2;
       margin-left: 0;
     }
   }

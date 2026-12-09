@@ -51,25 +51,4 @@
     );
     sections.forEach((section) => observer.observe(section));
   }
-
-  const menuToggle = document.querySelector("[data-menu-toggle]");
-  const menu = menuToggle && document.getElementById(menuToggle.getAttribute("aria-controls"));
-  if (menuToggle && menu) {
-    const setOpen = (open) => {
-      menuToggle.setAttribute("aria-expanded", String(open));
-      menu.dataset.open = String(open);
-    };
-    menuToggle.addEventListener("click", () =>
-      setOpen(menuToggle.getAttribute("aria-expanded") !== "true"),
-    );
-    menu.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu.dataset.open === "true") {
-        setOpen(false);
-        menuToggle.focus();
-      }
-    });
-  }
 })();

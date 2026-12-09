@@ -14,13 +14,14 @@ type Reference = { company: string; focus: string; did: string };
 
 export type Dictionary = {
   meta: { title: string; description: string };
-  a11y: { skip: string; menu: string; darkMode: string; switchLanguage: string; mainNav: string };
+  a11y: { skip: string; darkMode: string; switchLanguage: string; mainNav: string };
   nav: {
     services: string;
     analysis: string;
     references: string;
     network: string;
     contact: string;
+    contactShort: string;
   };
   hero: { title: string; lead: string };
   services: {
@@ -129,7 +130,6 @@ export const ui: Record<Locale, Dictionary> = {
     },
     a11y: {
       skip: "Hoppa till innehållet",
-      menu: "Meny",
       darkMode: "Mörkt läge",
       switchLanguage: "Read in English",
       mainNav: "Huvudmeny",
@@ -140,9 +140,10 @@ export const ui: Record<Locale, Dictionary> = {
       references: "Kunder",
       network: "Lagerverket",
       contact: "Kontakta oss",
+      contactShort: "Kontakt",
     },
     hero: {
-      title: "Er logistikutveckling är vårt fokus",
+      title: "Er logistikutveckling är vårt fokus",
       lead: "Vi hittar flaskhalsarna i ert lager, visar vad de kostar och hjälper er att åtgärda dem. Med analyser, erfarna lagerchefer och ett långsiktigt partnerskap.",
     },
     services: {
@@ -260,7 +261,6 @@ export const ui: Record<Locale, Dictionary> = {
     },
     a11y: {
       skip: "Skip to content",
-      menu: "Menu",
       darkMode: "Dark mode",
       switchLanguage: "Läs på svenska",
       mainNav: "Main navigation",
@@ -271,6 +271,7 @@ export const ui: Record<Locale, Dictionary> = {
       references: "Clients",
       network: "Lagerverket",
       contact: "Contact us",
+      contactShort: "Contact",
     },
     hero: {
       title: "Your logistics development is our focus",
