@@ -8,6 +8,7 @@ import art from "../assets/hero/lageranalys.webp";
 import artDark from "../assets/hero/lageranalys-mork.webp";
 import type { Locale } from "../i18n/ui";
 import { t } from "../i18n/utils";
+import logo from "../../profil/kalla/logotyp.json";
 
 interface Props {
   locale: Locale;
@@ -62,7 +63,7 @@ const d = t(locale);
         d="M5 23.5V28.5C5 32.4 7.6 35 11.5 35H26.5C30.4 35 33 32.4 33 28.5V19"
         pathLength="1"
       ></path>
-      <path class="flow" d="M-830 19.5H10.5L17.5 26.5L37 4" pathLength="1"></path>
+      <path class="flow" d={`M-830 19.5L${logo.check.slice(1)}`} pathLength="1"></path>
     </g>
   </svg>
 </section>

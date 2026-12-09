@@ -13,7 +13,7 @@ profil/
 ├── webb/         Favicon, appikoner, delningsbild och logotyp för e-post
 ├── farger/       Färgerna som JSON, CSS och Adobe-palett (.ase)
 ├── kalla/        Logotypens geometri, som sajten läser
-├── typsnitt/     Source Sans 3 och Saira med licenser
+├── typsnitt/     Source Sans 3 med licens
 ├── scripts/
 │   ├── bygg.mjs  Logotyper, webbikoner och färgfiler
 │   ├── paket.mjs Paketet för SharePoint
@@ -31,7 +31,7 @@ Mantell Grafisk profil/
 ├── 01 Grafisk manual/
 ├── 02 Logotyp/          Liggande, Stående, Ikon och Ordbild som SVG, PNG och PDF
 ├── 03 Färger/           Palett, Office-tema och Adobe-palett
-├── 04 Typsnitt/         Source Sans 3 och Saira med installationsguide
+├── 04 Typsnitt/         Source Sans 3 med installationsguide
 ├── 05 Mallar/           Word, PowerPoint, Excel, Office-tema, e-postsignatur och Teams
 ├── 06 Bildmaterial/     Kollage, mönster, grafiska element och skrivbordsbakgrunder
 ├── 07 Digitalt/         Webbikoner och LinkedIn
@@ -44,7 +44,7 @@ Filerna heter `mantell-<uppställning>-<färg>.<format>`, till exempel `mantell-
 
 ## Logotyp
 
-Logotypen består av ikonen och ordbilden Mantell.
+Logotypen består av ikonen och ordbilden Mantell. I den liggande logotypen är rutan lika hög som M:et, och bocken når upp till samma höjd som ll.
 
 | Uppställning | Använd till                                                      |
 | ------------ | ---------------------------------------------------------------- |
@@ -76,7 +76,7 @@ Logotypen är enfärgad i första hand. Mallar, trycksaker, webb och bildmateria
 
 ## Ikonen
 
-En öppen ruta med rundade hörn och en bock som går ut genom öppningen. Rutan är både en checkbox och ett kolli. Den är ritad i ett rutnät på 40 × 40 och linjerna är lika tjocka som stammarna i ordbilden. I favicon och appikoner är linjerna lite kraftigare så att ikonen syns i små storlekar.
+En öppen ruta med rundade hörn och en bock som går ut genom öppningen. Rutan är både en checkbox och ett kolli. Den är ritad i ett rutnät på 40 × 40 och linjerna är nästan lika tjocka som stammarna i ordbilden. I favicon och appikoner är linjerna lite kraftigare så att ikonen syns i små storlekar.
 
 ## Färger
 
@@ -103,9 +103,9 @@ CMYK-värdena är omräknade från RGB och bara ungefärliga. Be tryckeriet om e
 
 ## Typsnitt
 
-**Saira** används bara i logotypen, i vikt 475. Ordbilden är omvandlad till kurvor, så ingen behöver ha typsnittet installerat.
+**Source Sans 3** används överallt, även i logotypen. Ordbilden är satt i Medium (500) med den alternativa raka formen av l och är omvandlad till kurvor, så ingen behöver ha typsnittet installerat för att använda logotypen.
 
-**Source Sans 3** används till rubriker och brödtext överallt:
+Till rubriker och brödtext:
 
 | Miljö                            | Så hittar du typsnittet                                                                        |
 | -------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -128,8 +128,8 @@ npm run bygg     # logotyper, webb och färger
 npm run paket    # allt ovan och paketet för SharePoint
 ```
 
-Vikten i ordbilden styrs av `VIKT` i byggskriptet. Kör om bygget efter varje ändring och committa de nya filerna. Paketet checkas inte in. Bygg det och ersätt mappen på SharePoint.
+Ordbildens typsnitt och ikonens mått står i början av `scripts/bygg.mjs`. Kör om bygget efter varje ändring och committa de nya filerna. Paketet checkas inte in. Bygg det och ersätt mappen på SharePoint.
 
 ## Licenser
 
-Saira och Source Sans 3 är licensierade under SIL Open Font License 1.1 och får användas fritt, även kommersiellt.
+Source Sans 3 är licensierat under SIL Open Font License 1.1 och får användas fritt, även kommersiellt.
