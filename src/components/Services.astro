@@ -9,7 +9,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const d = t(locale).services;
-const icons = ["person", "kurva", "kugghjul"] as const;
+const icons = ["person", "staplar", "kugghjul"] as const;
 ---
 
 <section id="tjanster" class="section services" aria-labelledby="tjanster-title">
@@ -25,7 +25,7 @@ const icons = ["person", "kurva", "kugghjul"] as const;
         {d.items.map((item, i) => (
           <li class="station" data-step>
             <span class="plate">
-              <FlowIcon kind={icons[i] ?? "kurva"} class="station-icon" />
+              <FlowIcon kind={icons[i] ?? "staplar"} class="station-icon" />
             </span>
             <div class="station-body">
               <h3>{item.title}</h3>
